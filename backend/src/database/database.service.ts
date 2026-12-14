@@ -2,6 +2,7 @@ import { Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/commo
 import { Pool, PoolClient, QueryResult } from 'pg';
 import * as fs from 'fs';
 import * as path from 'path';
+import { SCHEMA_SQL } from './schema';
 
 export interface DbExecutor {
   query<T = any>(sql: string, params?: any[]): Promise<{ rows: T[]; rowCount: number }>;
@@ -60,10 +61,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy, DbExecuto
       path.resolve(process.cwd(), 'backend', 'src', 'database', 'schema.sql'),
     ];
     const schemaPath = candidates.find((p) => fs.existsSync(p));
-    if (!schemaPath) {
-      throw new Error('Could not find schema.sql');
-    }
-    const ddl = fs.readFileSync(schemaPath, 'utf-8');
+    const ddl = schemaPath ? fs.readFileSync(schemaPath, 'utf-8') : SCHEMA_SQL;
     if (this.mode === 'pg' && this.pool) {
       await this.pool.query(ddl);
     } else if (this.pglite) {
