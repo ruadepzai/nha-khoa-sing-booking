@@ -21,15 +21,27 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy, DbExecuto
 
   async init() {
     if (this.pool || this.pglite) return;
-    const dbUrl = (process.env.DATABASE_URL || '').trim();
+    const dbUrl = (
+      process.env.DATABASE_URL_POOLED ||
+      process.env.DATABASE_URL ||
+      process.env.POSTGRES_URL ||
+      ''
+    ).trim();
     if (dbUrl) {
       this.mode = 'pg';
-      this.pool = new Pool({ connectionString: dbUrl });
+      const isLocal = dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1');
+      this.pool = new Pool({
+        connectionString: dbUrl,
+        ssl: isLocal ? false : { rejectUnauthorized: false },
+      });
       await this.pool.query('SELECT 1');
       this.logger.log('Connected to external PostgreSQL 16 server via DATABASE_URL');
     } else {
       this.mode = 'pglite';
-      const dataDir = process.env.PGLITE_DATA_DIR || path.resolve(process.cwd(), 'data', 'pgdata');
+      const defaultDir = process.env.VERCEL
+        ? '/tmp/nks-pgdata'
+        : path.resolve(process.cwd(), 'data', 'pgdata');
+      const dataDir = process.env.PGLITE_DATA_DIR || defaultDir;
       fs.mkdirSync(dataDir, { recursive: true });
       const { PGlite } = await import('@electric-sql/pglite');
       this.pglite = new PGlite(dataDir);
@@ -43,7 +55,9 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy, DbExecuto
   async runSchema() {
     const candidates = [
       path.resolve(__dirname, 'schema.sql'),
+      path.resolve(process.cwd(), 'dist', 'database', 'schema.sql'),
       path.resolve(process.cwd(), 'src', 'database', 'schema.sql'),
+      path.resolve(process.cwd(), 'backend', 'src', 'database', 'schema.sql'),
     ];
     const schemaPath = candidates.find((p) => fs.existsSync(p));
     if (!schemaPath) {
