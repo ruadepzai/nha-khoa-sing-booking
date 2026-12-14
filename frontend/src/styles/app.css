@@ -1,0 +1,109 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f3f8f9;
+  color: #0f2933;
+}
+
+.nks-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.nks-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #14b8a6, #0ea5e9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.nks-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.nks-page-title {
+  margin: 0 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #0b3c49 !important;
+}
+
+.nks-card {
+  border-radius: 12px !important;
+  border: 1px solid #e2ecef !important;
+  box-shadow: 0 1px 3px rgba(11, 60, 73, 0.04);
+}
+
+.nks-kpi-card {
+  border-radius: 12px !important;
+  border: 1px solid #e2ecef !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nks-kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(11, 110, 120, 0.09);
+}
+
+.nks-slot-btn {
+  border-radius: 8px !important;
+  height: auto !important;
+  padding: 8px 10px !important;
+  text-align: center;
+  font-weight: 600;
+}
+
+.nks-login-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #063844 0%, #0b6e78 55%, #0e8a95 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.nks-login-card {
+  width: 100%;
+  max-width: 980px;
+  border-radius: 18px !important;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(4, 34, 42, 0.35);
+}
+
+.ant-layout-sider-dark {
+  background: #083b47 !important;
+}
+
+.ant-menu-dark {
+  background: #083b47 !important;
+}
+
+.ant-menu-dark .ant-menu-item-selected {
+  background: #0d7a85 !important;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .nks-hide-mobile {
+    display: none !important;
+  }
+}

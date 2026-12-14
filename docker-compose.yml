@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nks_postgres16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nhakhoasing
+      POSTGRES_USER: nks_app
+      POSTGRES_PASSWORD: nks_strong_password_2026
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backend/src/database/schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: nks_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./frontend/dist:/usr/share/nginx/html:ro
+    depends_on:
+      - postgres
+
+volumes:
+  pgdata:
