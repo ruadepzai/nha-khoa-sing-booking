@@ -74,7 +74,7 @@ export const OverduePage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Theo dõi Bệnh nhân Quá hạn Tái khám (FR14 — BR10)</Typography.Title>
+ <Typography.Title className="nks-page-title">Theo dõi Bệnh nhân Quá hạn Tái khám</Typography.Title>
           <Typography.Text type="secondary">
             Tự động nhận diện các yêu cầu đã qua ngày dự kiến hoặc có lịch Không đến · Hỗ trợ gọi điện thủ công tối đa 3 lần (không SMS/Zalo)
           </Typography.Text>

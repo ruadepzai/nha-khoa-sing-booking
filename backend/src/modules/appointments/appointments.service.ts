@@ -107,7 +107,7 @@ export class AppointmentsService {
     const todayStr = formatDateISO(new Date());
     // BR05: Ngày tái khám dự kiến phải lớn hơn ngày hiện tại
     if (!dto.expectedDate || dto.expectedDate <= todayStr) {
-      throw new BadRequestException('Ngày tái khám dự kiến phải lớn hơn ngày hiện tại (BR05).');
+ throw new BadRequestException('Ngày tái khám dự kiến phải lớn hơn ngày hiện tại.');
     }
 
     const pat = (await this.db.query(`SELECT * FROM patients WHERE id = $1 AND is_active = true`, [dto.patientId])).rows[0];
@@ -119,12 +119,12 @@ export class AppointmentsService {
     const doc = (await this.db.query(`SELECT * FROM doctors WHERE id = $1 AND status = 'ACTIVE'`, [docId])).rows[0];
     if (!doc) throw new NotFoundException('Không tìm thấy bác sĩ đang hoạt động.');
     if (pat.branch_id !== doc.branch_id) {
-      throw new ForbiddenException('Bệnh nhân không thuộc chi nhánh công tác của bác sĩ (BR01).');
+ throw new ForbiddenException('Bệnh nhân không thuộc chi nhánh công tác của bác sĩ.');
     }
 
     // BR02: Kiểm tra dịch vụ đang hoạt động
     const svc = (await this.db.query(`SELECT * FROM services WHERE id = $1 AND is_active = true`, [dto.serviceId])).rows[0];
-    if (!svc) throw new BadRequestException('Dịch vụ tái khám không tồn tại hoặc đã ngừng áp dụng (BR02).');
+ if (!svc) throw new BadRequestException('Dịch vụ tái khám không tồn tại hoặc đã ngừng áp dụng.');
 
     const offset = Math.max(0, Number(dto.allowedOffsetDays ?? 3));
 
@@ -229,7 +229,7 @@ export class AppointmentsService {
       autoCreatedWebAccount,
       needsReceptionSupport: needsSupport,
       warning: needsSupport
-        ? 'Bác sĩ không có lịch làm việc trong khoảng ngày dự kiến — đã tự động gắn cờ ưu tiên cho lễ tân hỗ trợ sắp xếp (QT01-HĐ11).'
+ ? 'Bác sĩ không có lịch làm việc trong khoảng ngày dự kiến — đã tự động gắn cờ ưu tiên cho lễ tân hỗ trợ sắp xếp.'
         : null,
     };
   }
@@ -253,28 +253,28 @@ export class AppointmentsService {
         );
         return r.rows[0];
       }
-      throw new ForbiddenException('Bệnh nhân không có quyền sửa nội dung chỉ định chuyên môn (BR05).');
+ throw new ForbiddenException('Bệnh nhân không có quyền sửa nội dung chỉ định chuyên môn.');
     }
 
     // BR05: Chỉ đúng bác sĩ đã tạo chỉ định (hoặc Admin) mới được sửa/hủy chỉ định chuyên môn
     if (actor.roleCode === ROLE_CODES.DOCTOR && existing.doctor_id !== actor.doctorId) {
-      throw new ForbiddenException('Chỉ bác sĩ đã tạo chỉ định mới có quyền sửa/hủy chỉ định này (BR05).');
+ throw new ForbiddenException('Chỉ bác sĩ đã tạo chỉ định mới có quyền sửa/hủy chỉ định này.');
     }
     if (actor.roleCode !== ROLE_CODES.DOCTOR && actor.roleCode !== ROLE_CODES.ADMIN) {
-      throw new ForbiddenException('Chỉ bác sĩ chỉ định mới có quyền sửa nội dung chuyên môn (BR05).');
+ throw new ForbiddenException('Chỉ bác sĩ chỉ định mới có quyền sửa nội dung chuyên môn.');
     }
     if (existing.status === 'COMPLETED') {
-      throw new BadRequestException('Không thể chỉnh sửa yêu cầu tái khám đã hoàn thành (BR08).');
+ throw new BadRequestException('Không thể chỉnh sửa yêu cầu tái khám đã hoàn thành.');
     }
 
     // UC-09 ngoại lệ: Nếu đang SCHEDULED thì yêu cầu hủy lịch hẹn trước khi hủy/từ chối yêu cầu
     if ((dto.status === 'CANCELLED' || dto.status === 'REJECTED') && existing.status === 'SCHEDULED') {
-      throw new BadRequestException('Yêu cầu đang có lịch hẹn hiệu lực (Đã đặt lịch). Vui lòng hủy lịch hẹn trước khi hủy yêu cầu (BR08).');
+ throw new BadRequestException('Yêu cầu đang có lịch hẹn hiệu lực (Đã đặt lịch). Vui lòng hủy lịch hẹn trước khi hủy yêu cầu.');
     }
 
     const nextDate = dto.expectedDate || formatDateISO(new Date(existing.expected_date));
     if (dto.expectedDate && dto.expectedDate <= formatDateISO(new Date())) {
-      throw new BadRequestException('Ngày tái khám dự kiến phải lớn hơn ngày hiện tại (BR05).');
+ throw new BadRequestException('Ngày tái khám dự kiến phải lớn hơn ngày hiện tại.');
     }
 
     const r = await this.db.query(
@@ -433,7 +433,7 @@ export class AppointmentsService {
 
         if (fr.status !== 'IN_PROGRESS') {
           throw new ConflictException(
-            `Yêu cầu tái khám đang ở trạng thái "${fr.status}", không thể đặt thêm lịch hẹn hiệu lực (BR06).`,
+ `Yêu cầu tái khám đang ở trạng thái "${fr.status}", không thể đặt thêm lịch hẹn hiệu lực.`,
           );
         }
 
@@ -461,13 +461,13 @@ export class AppointmentsService {
           const doc = docRes.rows[0];
           if (!doc) throw new BadRequestException('Bác sĩ không tồn tại hoặc đã ngừng công tác.');
           if (doc.branch_id !== dto.branchId) {
-            throw new BadRequestException('Bác sĩ không thuộc chi nhánh đã chọn (BR01).');
+ throw new BadRequestException('Bác sĩ không thuộc chi nhánh đã chọn.');
           }
           if (!doc.ds_start || doc.is_day_off) {
-            throw new ConflictException('Bác sĩ nghỉ hoặc chưa có lịch làm việc vào ngày này (BR06).');
+ throw new ConflictException('Bác sĩ nghỉ hoặc chưa có lịch làm việc vào ngày này.');
           }
           if (stStr < doc.ds_start || etStr > doc.ds_end) {
-            throw new ConflictException('Khung giờ nằm ngoài ca làm việc của bác sĩ (BR06).');
+ throw new ConflictException('Khung giờ nằm ngoài ca làm việc của bác sĩ.');
           }
         }
 
@@ -506,7 +506,7 @@ export class AppointmentsService {
           [
             appt.id,
             JSON.stringify({ branchId: dto.branchId, doctorId: dto.doctorId || null, appointmentDate: dto.appointmentDate, startTime: stStr }),
-            dto.isSameDayWalkin ? 'Lễ tân đặt thay lịch trong ngày (BR18)' : 'Đặt lịch tái khám mới',
+ dto.isSameDayWalkin ? 'Lễ tân đặt thay lịch trong ngày' : 'Đặt lịch tái khám mới',
             this.roleToRequestorType(actor.roleCode),
             actor.userId,
           ],
@@ -551,7 +551,7 @@ export class AppointmentsService {
     } catch (e: any) {
       if (e?.code === '23505') {
         throw new ConflictException(
-          'Khung giờ vừa được người khác đặt trước hoặc bệnh nhân/yêu cầu đã có lịch hẹn trùng khung giờ (BR06). Vui lòng tải lại danh sách khung giờ trống.',
+ 'Khung giờ vừa được người khác đặt trước hoặc bệnh nhân/yêu cầu đã có lịch hẹn trùng khung giờ. Vui lòng tải lại danh sách khung giờ trống.',
         );
       }
       throw e;
@@ -605,7 +605,7 @@ export class AppointmentsService {
           (actor.roleCode === ROLE_CODES.RECEPTIONIST || actor.roleCode === ROLE_CODES.DOCTOR) &&
           appt.branch_id !== actor.branchId
         ) {
-          throw new ForbiddenException('Không có quyền đổi lịch hẹn thuộc chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền đổi lịch hẹn thuộc chi nhánh khác.');
         }
 
         // BR07: Kiểm tra >= 24h & tối đa 2 lần đổi đối với Bệnh nhân
@@ -613,15 +613,15 @@ export class AppointmentsService {
           const apptDateTime = new Date(`${formatDateISO(new Date(appt.appointment_date))}T${String(appt.start_time).slice(0, 8)}`);
           const diffHours = (apptDateTime.getTime() - Date.now()) / 3600_000;
           if (diffHours < 24) {
-            throw new BadRequestException('Bệnh nhân chỉ được phép đổi lịch trước giờ hẹn tối thiểu 24 giờ (BR07). Vui lòng liên hệ lễ tân để được hỗ trợ.');
+ throw new BadRequestException('Bệnh nhân chỉ được phép đổi lịch trước giờ hẹn tối thiểu 24 giờ. Vui lòng liên hệ lễ tân để được hỗ trợ.');
           }
           if (Number(appt.reschedule_count || 0) >= 2) {
-            throw new BadRequestException('Lịch hẹn đã đạt giới hạn đổi lịch tối đa 2 lần (BR07).');
+ throw new BadRequestException('Lịch hẹn đã đạt giới hạn đổi lịch tối đa 2 lần.');
           }
         }
 
         if (actor.roleCode === ROLE_CODES.DOCTOR && !(dto.reason || '').trim()) {
-          throw new BadRequestException('Bác sĩ chủ động đổi lịch bắt buộc nhập lý do (QT03).');
+ throw new BadRequestException('Bác sĩ chủ động đổi lịch bắt buộc nhập lý do.');
         }
 
         // Kiểm tra ngoài khoảng chỉ định tái khám (QT03)
@@ -659,7 +659,7 @@ export class AppointmentsService {
           );
           const doc = docRes.rows[0];
           if (!doc || doc.branch_id !== nextBranch || !doc.ds_start || doc.is_day_off || stStr < doc.ds_start || etStr > doc.ds_end) {
-            throw new ConflictException('Bác sĩ không có lịch trống hợp lệ vào khung giờ mới (BR06).');
+ throw new ConflictException('Bác sĩ không có lịch trống hợp lệ vào khung giờ mới.');
           }
         }
 
@@ -733,7 +733,7 @@ export class AppointmentsService {
       return updated;
     } catch (e: any) {
       if (e?.code === '23505') {
-        throw new ConflictException('Khung giờ mới đã có lịch trùng với bác sĩ hoặc bệnh nhân (BR06).');
+ throw new ConflictException('Khung giờ mới đã có lịch trùng với bác sĩ hoặc bệnh nhân.');
       }
       throw e;
     }
@@ -742,7 +742,7 @@ export class AppointmentsService {
   async cancelAppointment(actor: AuthUser, id: string, cancelReason: string, ip?: string) {
     // BR07: Bắt buộc nhập lý do hủy
     if (!cancelReason || !cancelReason.trim()) {
-      throw new BadRequestException('Thao tác hủy lịch hẹn bắt buộc phải nhập lý do hủy (BR07).');
+ throw new BadRequestException('Thao tác hủy lịch hẹn bắt buộc phải nhập lý do hủy.');
     }
 
     let emailInfo: { email: string | null; patientName: string; code: string; requestId: string } = {
@@ -774,7 +774,7 @@ export class AppointmentsService {
         (actor.roleCode === ROLE_CODES.RECEPTIONIST || actor.roleCode === ROLE_CODES.DOCTOR) &&
         appt.branch_id !== actor.branchId
       ) {
-        throw new ForbiddenException('Không có quyền hủy lịch hẹn thuộc chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền hủy lịch hẹn thuộc chi nhánh khác.');
       }
 
       // BR07: Bệnh nhân hủy trước giờ hẹn >= 24h
@@ -782,7 +782,7 @@ export class AppointmentsService {
         const apptDateTime = new Date(`${formatDateISO(new Date(appt.appointment_date))}T${String(appt.start_time).slice(0, 8)}`);
         const diffHours = (apptDateTime.getTime() - Date.now()) / 3600_000;
         if (diffHours < 24) {
-          throw new BadRequestException('Bệnh nhân chỉ được hủy lịch trước giờ hẹn tối thiểu 24 giờ (BR07). Vui lòng liên hệ quầy lễ tân.');
+ throw new BadRequestException('Bệnh nhân chỉ được hủy lịch trước giờ hẹn tối thiểu 24 giờ. Vui lòng liên hệ quầy lễ tân.');
         }
       }
 
@@ -862,11 +862,11 @@ export class AppointmentsService {
         const appt = (await tx.query(`SELECT * FROM appointments WHERE id = $1 FOR UPDATE`, [id])).rows[0];
         if (!appt) throw new NotFoundException('Không tìm thấy lịch hẹn.');
         if (actor.roleCode === ROLE_CODES.RECEPTIONIST && appt.branch_id !== actor.branchId) {
-          throw new ForbiddenException('Không có quyền gán bác sĩ cho lịch thuộc chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền gán bác sĩ cho lịch thuộc chi nhánh khác.');
         }
         const doc = (await tx.query(`SELECT * FROM doctors WHERE id = $1 AND status = 'ACTIVE'`, [doctorId])).rows[0];
         if (!doc || doc.branch_id !== appt.branch_id) {
-          throw new BadRequestException('Bác sĩ phải đang hoạt động và thuộc cùng chi nhánh của lịch hẹn (BR16).');
+ throw new BadRequestException('Bác sĩ phải đang hoạt động và thuộc cùng chi nhánh của lịch hẹn.');
         }
 
         const upd = await tx.query(
@@ -876,7 +876,7 @@ export class AppointmentsService {
 
         await tx.query(
           `INSERT INTO appointment_histories (appointment_id, action_type, old_data, new_data, reason, requested_by_type, performed_by)
-           VALUES ($1, 'ASSIGN_DOCTOR', $2, $3, 'Gán bác sĩ phụ trách và xác nhận lịch (BR16)', $4, $5)`,
+ VALUES ($1, 'ASSIGN_DOCTOR', $2, $3, 'Gán bác sĩ phụ trách và xác nhận lịch', $4, $5)`,
           [id, JSON.stringify({ doctorId: appt.doctor_id, status: appt.status }), JSON.stringify({ doctorId, status: 'CONFIRMED' }), this.roleToRequestorType(actor.roleCode), actor.userId],
         );
 
@@ -898,7 +898,7 @@ export class AppointmentsService {
       });
     } catch (e: any) {
       if (e?.code === '23505') {
-        throw new ConflictException('Bác sĩ đã có lịch hẹn khác vào đúng khung giờ này (BR06).');
+ throw new ConflictException('Bác sĩ đã có lịch hẹn khác vào đúng khung giờ này.');
       }
       throw e;
     }

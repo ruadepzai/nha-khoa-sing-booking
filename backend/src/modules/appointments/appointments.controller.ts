@@ -7,7 +7,7 @@ import { RolesGuard } from '../../common/roles.guard';
 import { CurrentUser, Roles } from '../../common/decorators';
 import { AuthUser, ROLE_CODES } from '../../common/constants';
 
-@ApiTags('FR09, FR11 & FR12 — Yêu cầu Tái khám & Đặt / Đổi / Hủy Lịch hẹn')
+@ApiTags('Yêu cầu Tái khám & Đặt / Đổi / Hủy Lịch hẹn')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller()

@@ -47,7 +47,7 @@ export const NotificationsPage: React.FC = () => {
       const res = await api.post('/notifications/run-cron');
       const d = res.data;
       message.success(
-        `Đã quét mốc nhắc Email (BR11): +${d.created24h} nhắc 24h, +${d.created3d} nhắc 3 ngày, +${d.createdOverdue} nhắc quá hạn (chống gửi trùng 100%).`,
+ `Đã hoàn tất quét nhắc lịch Email: +${d.created24h} nhắc 24h, +${d.created3d} nhắc 3 ngày, +${d.createdOverdue} nhắc quá hạn (chống gửi trùng 100%).`,
         5,
       );
       loadAll();
@@ -72,7 +72,7 @@ export const NotificationsPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quản lý Nhắc lịch Tự động qua Email (FR15 — BR11)</Typography.Title>
+ <Typography.Title className="nks-page-title">Quản lý Nhắc lịch Tự động qua Email</Typography.Title>
           <Typography.Text type="secondary">
             Cron Job tự động gửi Email nhắc trước 24 giờ &amp; trước 3 ngày (tối đa 1 lần/mốc) · Không tích hợp SMS/Zalo
           </Typography.Text>
@@ -94,7 +94,7 @@ export const NotificationsPage: React.FC = () => {
         showIcon
         icon={<MailOutlined />}
         style={{ marginBottom: 14 }}
-        message="Chính sách kênh thông báo (BR11): Chỉ gửi Email tự động qua SMTP (thử lại tối đa 3 lần). Các ca gửi lỗi (FAILED) hiển thị để Lễ tân gọi điện xác nhận thủ công."
+ message="Chính sách kênh thông báo: Chỉ gửi Email tự động qua SMTP (thử lại tối đa 3 lần). Các ca gửi lỗi (FAILED) hiển thị để Lễ tân gọi điện xác nhận thủ công."
       />
 
       <Card className="nks-card">

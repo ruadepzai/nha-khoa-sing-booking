@@ -114,9 +114,9 @@ export const DoctorsPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Bác sĩ & Lịch làm việc (FR06, FR07)</Typography.Title>
+ <Typography.Title className="nks-page-title">Bác sĩ & Lịch làm việc</Typography.Title>
           <Typography.Text type="secondary">
-            Mỗi bác sĩ thuộc duy nhất 01 chi nhánh (BR01) · Cảnh báo tự động nếu ngày nghỉ trùng lịch hẹn đã đặt (BR06)
+ Quản lý hồ sơ chuyên môn, ca làm việc theo ngày và cảnh báo tự động khi ngày nghỉ trùng lịch hẹn
           </Typography.Text>
         </div>
         <Space>
@@ -228,7 +228,7 @@ export const DoctorsPage: React.FC = () => {
                     { title: 'Bác sĩ', dataIndex: 'full_name', render: (v) => <strong>{v}</strong> },
                     { title: 'Chuyên khoa', dataIndex: 'specialty' },
                     { title: 'Số CCHN', dataIndex: 'license_number' },
-                    { title: 'Chi nhánh công tác (BR01)', dataIndex: 'branch_name' },
+ { title: 'Chi nhánh công tác', dataIndex: 'branch_name' },
                     { title: 'Email / SĐT', render: (_, r: any) => `${r.email} · ${r.phone}` },
                     {
                       title: 'Trạng thái',
@@ -240,7 +240,7 @@ export const DoctorsPage: React.FC = () => {
                           {
                             title: 'Thao tác',
                             render: (_: any, r: any) => (
-                              <Popconfirm title="Đổi trạng thái công tác bác sĩ (BR03)?" onConfirm={() => toggleDoctor(r)}>
+ <Popconfirm title="Đổi trạng thái công tác bác sĩ?" onConfirm={() => toggleDoctor(r)}>
                                 <Button size="small" danger={r.status === 'ACTIVE'}>
                                   {r.status === 'ACTIVE' ? 'Ngừng công tác' : 'Kích hoạt'}
                                 </Button>
@@ -258,7 +258,7 @@ export const DoctorsPage: React.FC = () => {
       </Card>
 
       <Modal
-        title="Thêm hồ sơ Bác sĩ mới (FR06)"
+ title="Thêm hồ sơ Bác sĩ mới"
         open={docModal}
         onCancel={() => setDocModal(false)}
         onOk={() => docForm.submit()}
@@ -274,7 +274,7 @@ export const DoctorsPage: React.FC = () => {
           <Form.Item label="Số điện thoại" name="phone" rules={[{ required: true }]}>
             <Input />
           </Form.Item>
-          <Form.Item label="Chi nhánh công tác (BR01)" name="branchId" rules={[{ required: true }]}>
+ <Form.Item label="Chi nhánh công tác" name="branchId" rules={[{ required: true }]}>
             <Select
               disabled={user?.roleCode === 'BRANCH_MANAGER'}
               options={branches.map((b) => ({ label: b.name, value: b.id }))}
@@ -290,7 +290,7 @@ export const DoctorsPage: React.FC = () => {
       </Modal>
 
       <Modal
-        title="Cấu hình Lịch làm việc / Đăng ký Ngày nghỉ (FR07)"
+ title="Cấu hình Lịch làm việc / Đăng ký Ngày nghỉ"
         open={schedModal}
         onCancel={() => setSchedModal(false)}
         onOk={() => schedForm.submit()}

@@ -59,9 +59,9 @@ export class DoctorsService {
     ip?: string,
   ) {
     const targetBranch = actor.roleCode === ROLE_CODES.BRANCH_MANAGER ? actor.branchId : dto.branchId;
-    if (!targetBranch) throw new BadRequestException('Bác sĩ bắt buộc thuộc đúng 1 chi nhánh (BR01).');
+ if (!targetBranch) throw new BadRequestException('Bác sĩ bắt buộc thuộc đúng 1 chi nhánh.');
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && dto.branchId && dto.branchId !== actor.branchId) {
-      throw new ForbiddenException('Quản lý chi nhánh chỉ được thêm bác sĩ thuộc chi nhánh mình (BR01).');
+ throw new ForbiddenException('Quản lý chi nhánh chỉ được thêm bác sĩ thuộc chi nhánh mình.');
     }
 
     const roleRow = (await this.db.query(`SELECT id FROM roles WHERE code = 'DOCTOR'`)).rows[0];
@@ -112,7 +112,7 @@ export class DoctorsService {
     if (!existing) throw new NotFoundException('Không tìm thấy hồ sơ bác sĩ.');
 
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && existing.branch_id !== actor.branchId) {
-      throw new ForbiddenException('Không có quyền cập nhật bác sĩ của chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền cập nhật bác sĩ của chi nhánh khác.');
     }
 
     const nextBranch =
@@ -168,7 +168,7 @@ export class DoctorsService {
       ...updated,
       warning:
         affectedFuture > 0
-          ? `Cảnh báo (BR03): Bác sĩ đang còn ${affectedFuture} lịch hẹn tương lai cần lễ tân điều phối đổi/hủy.`
+ ? `Cảnh báo: Bác sĩ đang còn ${affectedFuture} lịch hẹn tương lai cần lễ tân điều phối đổi/hủy.`
           : null,
     };
   }
@@ -237,7 +237,7 @@ export class DoctorsService {
     if (!doc) throw new NotFoundException('Không tìm thấy bác sĩ.');
 
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && doc.branch_id !== actor.branchId) {
-      throw new ForbiddenException('Không có quyền cấu hình lịch bác sĩ thuộc chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền cấu hình lịch bác sĩ thuộc chi nhánh khác.');
     }
 
     const isDayOff = Boolean(dto.isDayOff);
@@ -303,7 +303,7 @@ export class DoctorsService {
       affectedAppointments: conflicts.rows,
       warning:
         conflicts.rows.length > 0
-          ? `Cảnh báo (BR06): Ngày ${dto.workDate} có ${conflicts.rows.length} lịch hẹn đã đặt bị ảnh hưởng cần lễ tân điều phối đổi/hủy lịch!`
+ ? `Cảnh báo: Ngày ${dto.workDate} có ${conflicts.rows.length} lịch hẹn đã đặt bị ảnh hưởng cần lễ tân điều phối đổi/hủy lịch!`
           : null,
     };
   }

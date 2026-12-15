@@ -96,7 +96,7 @@ export const LoginPage: React.FC = () => {
               <Space>
                 <SafetyCertificateOutlined style={{ fontSize: 16, color: '#5eead4' }} />
                 <span>
-                  Bảo mật JWT + RBAC 6 vai trò · Cách ly PII theo chi nhánh (BR01) · Khóa 15p sau 5 lần sai (BR04)
+ Hệ thống quản trị bảo mật đa chi nhánh · Phân quyền theo vai trò · Tự động khóa tạm thời khi nhập sai 5 lần
                 </span>
               </Space>
             </div>

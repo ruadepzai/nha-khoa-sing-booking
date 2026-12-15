@@ -111,7 +111,7 @@ export const CatalogPage: React.FC = () => {
         message.success('Cập nhật dịch vụ thành công!');
       } else {
         await api.post('/services', vals);
-        message.success('Thêm dịch vụ dùng chung toàn chuỗi thành công (BR02)!');
+ message.success('Thêm dịch vụ dùng chung toàn chuỗi thành công!');
       }
       setServiceModal({ open: false });
       serviceForm.resetFields();
@@ -124,7 +124,7 @@ export const CatalogPage: React.FC = () => {
   const toggleService = async (rec: any) => {
     try {
       await api.patch(`/services/${rec.id}`, { isActive: !rec.is_active });
-      message.success(rec.is_active ? 'Đã ngừng áp dụng dịch vụ (giữ nguyên dữ liệu lịch sử — BR03).' : 'Đã mở áp dụng lại dịch vụ.');
+ message.success(rec.is_active ? 'Đã ngừng áp dụng dịch vụ (dữ liệu lịch sử vẫn được giữ nguyên).' : 'Đã mở áp dụng lại dịch vụ.');
       loadAll();
     } catch (e) {
       message.error(getErrMsg(e));
@@ -135,9 +135,9 @@ export const CatalogPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quản lý Danh mục Hệ thống (FR03, FR04, FR05)</Typography.Title>
+ <Typography.Title className="nks-page-title">Quản lý Danh mục Hệ thống</Typography.Title>
           <Typography.Text type="secondary">
-            4 chi nhánh Nha khoa Sing, khung giờ khám chuẩn theo chi nhánh và danh mục dịch vụ dùng chung toàn chuỗi (BR02)
+ Quản lý 4 chi nhánh Nha khoa Sing, khung giờ khám chuẩn và danh mục dịch vụ dùng chung toàn chuỗi
           </Typography.Text>
         </div>
         <Button icon={<ReloadOutlined />} onClick={loadAll}>
@@ -291,7 +291,7 @@ export const CatalogPage: React.FC = () => {
                 <>
                   <Space style={{ marginBottom: 14, justifyContent: 'space-between', width: '100%' }}>
                     <Typography.Text type="secondary">
-                      Quy tắc BR02: Chỉ Quản trị hệ thống (Admin) được quản lý danh mục dịch vụ dùng chung 4 chi nhánh.
+ Lưu ý: Chỉ Quản trị hệ thống (Admin) được quản lý danh mục dịch vụ dùng chung 4 chi nhánh.
                     </Typography.Text>
                     {isAdmin && (
                       <Button
@@ -342,7 +342,7 @@ export const CatalogPage: React.FC = () => {
                                   >
                                     Sửa
                                   </Button>
-                                  <Popconfirm title="Chuyển trạng thái dịch vụ (BR03)?" onConfirm={() => toggleService(r)}>
+ <Popconfirm title="Chuyển trạng thái dịch vụ?" onConfirm={() => toggleService(r)}>
                                     <Button size="small" danger={r.is_active}>
                                       {r.is_active ? 'Ngừng' : 'Mở lại'}
                                     </Button>
@@ -395,7 +395,7 @@ export const CatalogPage: React.FC = () => {
       </Modal>
 
       <Modal
-        title="Thêm khung giờ khám chuẩn (FR04)"
+ title="Thêm khung giờ khám chuẩn"
         open={slotModal}
         onCancel={() => setSlotModal(false)}
         onOk={() => slotForm.submit()}
@@ -420,7 +420,7 @@ export const CatalogPage: React.FC = () => {
       </Modal>
 
       <Modal
-        title={serviceModal.editing ? 'Cập nhật dịch vụ tái khám' : 'Thêm dịch vụ tái khám mới (BR02)'}
+ title={serviceModal.editing ? 'Cập nhật dịch vụ tái khám' : 'Thêm dịch vụ tái khám mới'}
         open={serviceModal.open}
         onCancel={() => setServiceModal({ open: false })}
         onOk={() => serviceForm.submit()}

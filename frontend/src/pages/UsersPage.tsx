@@ -70,7 +70,7 @@ export const UsersPage: React.FC = () => {
       await api.patch(`/users/${rec.id}`, { status: nextStatus });
       message.success(
         nextStatus === 'INACTIVE'
-          ? 'Đã vô hiệu hóa tài khoản và thu hồi toàn bộ phiên đăng nhập (BR03).'
+ ? 'Đã vô hiệu hóa tài khoản và thu hồi toàn bộ phiên đăng nhập.'
           : 'Đã kích hoạt lại tài khoản.',
       );
       loadAll();
@@ -82,7 +82,7 @@ export const UsersPage: React.FC = () => {
   const unlockUser = async (rec: any) => {
     try {
       await api.patch(`/users/${rec.id}`, { unlock: true });
-      message.success('Đã mở khóa tài khoản bị khóa tạm thời (BR04).');
+ message.success('Đã mở khóa tài khoản bị khóa tạm thời.');
       loadAll();
     } catch (e) {
       message.error(getErrMsg(e));
@@ -93,9 +93,9 @@ export const UsersPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quản lý Tài khoản & Phân quyền RBAC (FR02)</Typography.Title>
+ <Typography.Title className="nks-page-title">Quản lý Tài khoản & Phân quyền</Typography.Title>
           <Typography.Text type="secondary">
-            Quản lý 6 vai trò chuẩn, gán chi nhánh trực thuộc (BR01) và vô hiệu hóa thay vì xóa cứng (BR03)
+ Quản lý tài khoản nhân sự, phân quyền theo vai trò, chi nhánh và trạng thái hoạt động
           </Typography.Text>
         </div>
         <Space>
@@ -151,7 +151,7 @@ export const UsersPage: React.FC = () => {
                         render: (code, r: any) => <Tag color={(ROLE_COLORS as any)[code] || 'default'}>{r.role_name}</Tag>,
                       },
                       {
-                        title: 'Chi nhánh (BR01)',
+ title: 'Chi nhánh',
                         dataIndex: 'branch_name',
                         render: (v) => v || <Tag>Toàn chuỗi / Khách</Tag>,
                       },
@@ -165,7 +165,7 @@ export const UsersPage: React.FC = () => {
                               <Tag color={s === 'ACTIVE' ? 'green' : 'default'}>
                                 {s === 'ACTIVE' ? 'Hoạt động' : 'Vô hiệu hóa'}
                               </Tag>
-                              {locked && <Tag color="red">Khóa 15p (BR04)</Tag>}
+ {locked && <Tag color="red">Đang tạm khóa</Tag>}
                             </Space>
                           );
                         },
@@ -182,7 +182,7 @@ export const UsersPage: React.FC = () => {
                                 </Button>
                               )}
                               <Popconfirm
-                                title={r.status === 'ACTIVE' ? 'Vô hiệu hóa tài khoản này (BR03)?' : 'Kích hoạt lại tài khoản?'}
+ title={r.status === 'ACTIVE' ? 'Vô hiệu hóa tài khoản này?' : 'Kích hoạt lại tài khoản?'}
                                 onConfirm={() => toggleStatus(r)}
                               >
                                 <Button size="small" danger={r.status === 'ACTIVE'}>
@@ -237,7 +237,7 @@ export const UsersPage: React.FC = () => {
       </Card>
 
       <Modal
-        title="Tạo tài khoản người dùng mới (FR02)"
+ title="Tạo tài khoản người dùng mới"
         open={modalOpen}
         onCancel={() => setModalOpen(false)}
         onOk={() => form.submit()}

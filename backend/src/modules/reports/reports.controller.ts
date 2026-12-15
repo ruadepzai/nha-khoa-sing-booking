@@ -7,7 +7,7 @@ import { RolesGuard } from '../../common/roles.guard';
 import { CurrentUser, Roles } from '../../common/decorators';
 import { AuthUser, ROLE_CODES } from '../../common/constants';
 
-@ApiTags('FR16 — Dashboard & Báo cáo Thống kê')
+@ApiTags('Dashboard & Báo cáo Thống kê')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('reports')

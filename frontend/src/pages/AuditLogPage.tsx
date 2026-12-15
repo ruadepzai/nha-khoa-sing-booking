@@ -33,9 +33,9 @@ export const AuditLogPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Nhật ký Kiểm toán Bất biến — Audit Log (FR17)</Typography.Title>
+ <Typography.Title className="nks-page-title">Nhật ký Hoạt động Hệ thống (Audit Log)</Typography.Title>
           <Typography.Text type="secondary">
-            Chỉ dành riêng cho Quản trị hệ thống (Admin) · Lưu vết bất biến tối thiểu 12 tháng (BR12, NF08)
+ Chỉ dành riêng cho Quản trị hệ thống · Lưu vết an toàn tối thiểu 12 tháng
           </Typography.Text>
         </div>
         <Button icon={<ReloadOutlined />} onClick={loadLogs} loading={loading}>
@@ -48,7 +48,7 @@ export const AuditLogPage: React.FC = () => {
         showIcon
         icon={<LockOutlined />}
         style={{ marginBottom: 14 }}
-        message="Chế độ chỉ đọc (Append-Only): PostgreSQL Trigger chặn tuyệt đối mọi thao tác UPDATE / DELETE trên bảng audit_logs (BR12)."
+ message="Chế độ chỉ đọc (Append-Only): Mọi bản ghi nhật ký hệ thống được bảo vệ toàn vẹn, không thể chỉnh sửa hoặc xóa."
       />
 
       <Card className="nks-card">

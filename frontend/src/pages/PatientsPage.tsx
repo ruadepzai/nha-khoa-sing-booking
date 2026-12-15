@@ -104,9 +104,9 @@ export const PatientsPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quản lý Hồ sơ Bệnh nhân (FR08)</Typography.Title>
+ <Typography.Title className="nks-page-title">Quản lý Hồ sơ Bệnh nhân</Typography.Title>
           <Typography.Text type="secondary">
-            Lưu trữ thông tin hành chính cơ bản, cách ly dữ liệu PII theo chi nhánh (BR01) và xem lịch sử tái khám
+ Lưu trữ thông tin hành chính bệnh nhân theo chi nhánh và tra cứu lịch sử tái khám
           </Typography.Text>
         </div>
         <Space>
@@ -153,7 +153,7 @@ export const PatientsPage: React.FC = () => {
             {
               title: 'Email nhận nhắc lịch',
               dataIndex: 'email',
-              render: (v) => v || <Tag color="orange">Thiếu Email (BR11)</Tag>,
+ render: (v) => v || <Tag color="orange">Thiếu Email</Tag>,
             },
             { title: 'Chi nhánh', dataIndex: 'branch_code' },
             {
@@ -205,7 +205,7 @@ export const PatientsPage: React.FC = () => {
       </Card>
 
       <Modal
-        title={editing ? 'Cập nhật hồ sơ bệnh nhân' : 'Thêm hồ sơ bệnh nhân mới (FR08)'}
+ title={editing ? 'Cập nhật hồ sơ bệnh nhân' : 'Thêm hồ sơ bệnh nhân mới'}
         open={modalOpen}
         onCancel={() => setModalOpen(false)}
         onOk={() => form.submit()}
@@ -223,7 +223,7 @@ export const PatientsPage: React.FC = () => {
           <Form.Item label="Số điện thoại" name="phone" rules={[{ required: true }]}>
             <Input placeholder="09xxxxxxxx" />
           </Form.Item>
-          <Form.Item label="Email (nhận thông báo & nhắc lịch tự động — BR11)" name="email">
+ <Form.Item label="Email (nhận thông báo & nhắc lịch tự động)" name="email">
             <Input placeholder="Để trống hệ thống sẽ cảnh báo thiếu Email" />
           </Form.Item>
           <Space style={{ width: '100%' }}>
@@ -265,7 +265,7 @@ export const PatientsPage: React.FC = () => {
               <Alert
                 type="warning"
                 showIcon
-                message="Bệnh nhân chưa có Email — không nhận được Email nhắc tự động (BR11)."
+ message="Bệnh nhân chưa có Email — không nhận được Email nhắc tự động."
               />
             )}
             <Descriptions bordered size="small" column={2}>

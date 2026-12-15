@@ -64,7 +64,7 @@ export const PatientPortalPage: React.FC = () => {
 
   const handleCancel = async () => {
     if (!cancelReason.trim()) {
-      message.warning('Vui lòng nhập lý do hủy lịch hẹn (BR07).');
+ message.warning('Vui lòng nhập lý do hủy lịch hẹn.');
       return;
     }
     try {
@@ -101,7 +101,7 @@ export const PatientPortalPage: React.FC = () => {
         type="info"
         showIcon
         style={{ marginBottom: 16 }}
-        message="Quy định dành cho Bệnh nhân (BR07 & BR11): Đổi/hủy lịch trước giờ hẹn tối thiểu 24 giờ, đổi tối đa 2 lần/lịch. Mọi xác nhận và nhắc lịch sẽ gửi tự động qua Email."
+ message="Quy định đặt & thay đổi lịch: Đổi/hủy lịch trước giờ hẹn tối thiểu 24 giờ, đổi tối đa 2 lần/lịch. Mọi xác nhận và nhắc lịch sẽ gửi tự động qua Email."
       />
 
       <Tabs
@@ -179,7 +179,7 @@ export const PatientPortalPage: React.FC = () => {
                                 <div>Dịch vụ: <strong>{a.service_name}</strong></div>
                                 <div>Bác sĩ: <strong>{a.doctor_name || 'Chờ lễ tân gán bác sĩ'}</strong></div>
                                 <div>Chi nhánh: {a.branch_name}</div>
-                                <div style={{ fontSize: 12, color: '#64748b' }}>Số lần đã đổi lịch: {a.reschedule_count} / 2 (BR07)</div>
+ <div style={{ fontSize: 12, color: '#64748b' }}>Số lần đã đổi lịch: {a.reschedule_count} / 2</div>
                               </div>
                               <Space style={{ marginTop: 12 }}>
                                 <Button size="small" icon={<CalendarOutlined />} onClick={() => setRescheduleAppt(a)}>
@@ -204,7 +204,7 @@ export const PatientPortalPage: React.FC = () => {
             label: `Hồ sơ cá nhân & Lịch sử tái khám`,
             children: data?.patient && (
               <Space direction="vertical" style={{ width: '100%' }} size={16}>
-                <Card className="nks-card" title="Hồ sơ cá nhân (Chỉ xem dữ liệu của chính mình — NF04)">
+ <Card className="nks-card" title="Hồ sơ cá nhân">
                   <Descriptions bordered size="small" column={{ xs: 1, sm: 2 }}>
                     <Descriptions.Item label="Mã bệnh nhân">{data.patient.patient_code}</Descriptions.Item>
                     <Descriptions.Item label="Họ và tên">{data.patient.full_name}</Descriptions.Item>
@@ -265,7 +265,7 @@ export const PatientPortalPage: React.FC = () => {
       />
 
       <Modal
-        title={`Hủy lịch hẹn ${cancelAppt?.appointment_code || ''} (BR07)`}
+ title={`Hủy lịch hẹn ${cancelAppt?.appointment_code || ''}`}
         open={!!cancelAppt}
         onCancel={() => setCancelAppt(null)}
         onOk={handleCancel}
@@ -273,7 +273,7 @@ export const PatientPortalPage: React.FC = () => {
         okButtonProps={{ danger: true }}
       >
         <Typography.Paragraph>
-          Vui lòng nhập lý do hủy (bắt buộc theo BR07, chỉ áp dụng trước giờ hẹn tối thiểu 24 giờ):
+ Vui lòng nhập lý do hủy (bắt buộc, chỉ áp dụng trước giờ hẹn tối thiểu 24 giờ):
         </Typography.Paragraph>
         <Input.TextArea
           rows={3}

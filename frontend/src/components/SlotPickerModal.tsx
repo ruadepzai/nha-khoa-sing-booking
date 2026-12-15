@@ -97,7 +97,7 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
           timeSlotId: selectedSlot.timeSlotId,
           isSameDayWalkin,
         });
-        message.success('Đặt lịch tái khám thành công (BR06 — chống trùng nguyên tử)! Email xác nhận đã được gửi.');
+ message.success('Đặt lịch tái khám thành công! Email xác nhận đã được gửi đến bệnh nhân.');
       } else {
         await api.patch(`/appointments/${appointmentId}/reschedule`, {
           branchId,
@@ -120,7 +120,7 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
 
   return (
     <Modal
-      title={title || (mode === 'book' ? 'Chọn khung giờ trống & Đặt lịch tái khám (FR10–FR11)' : 'Thay đổi lịch hẹn tái khám (FR12)')}
+ title={title || (mode === 'book' ? 'Chọn khung giờ trống & Đặt lịch tái khám' : 'Thay đổi lịch hẹn tái khám')}
       open={open}
       onCancel={onCancel}
       width={720}
@@ -133,7 +133,7 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
         <Alert
           type="info"
           showIcon
-          message="Tra cứu lịch trống liên thông 4 chi nhánh (FR10 — ẩn hoàn toàn PII bệnh nhân khác). Hệ thống kiểm tra chống trùng nguyên tử (BR06) khi xác nhận."
+ message="Tra cứu khung giờ trống liên thông 4 chi nhánh Nha khoa Sing. Hệ thống tự động kiểm tra chống trùng lịch khi xác nhận."
         />
 
         <Row gutter={[10, 10]}>
@@ -232,7 +232,7 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
             </Typography.Text>
             <Select
               allowClear
-              placeholder="Để trống nếu đặt linh hoạt (Lễ tân gán sau — BR16)"
+ placeholder="Để trống nếu muốn phòng khám sắp xếp bác sĩ phù hợp"
               style={{ width: '100%' }}
               value={selectedDoctorForSlot}
               onChange={(v) => setSelectedDoctorForSlot(v || '')}

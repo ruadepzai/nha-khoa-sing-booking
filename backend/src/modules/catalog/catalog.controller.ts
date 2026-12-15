@@ -7,7 +7,7 @@ import { RolesGuard } from '../../common/roles.guard';
 import { CurrentUser, Roles } from '../../common/decorators';
 import { AuthUser, ROLE_CODES } from '../../common/constants';
 
-@ApiTags('FR03, FR04 & FR05 — Quản lý Danh mục (Chi nhánh, Khung giờ, Dịch vụ)')
+@ApiTags('Quản lý Danh mục (Chi nhánh, Khung giờ, Dịch vụ)')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller()

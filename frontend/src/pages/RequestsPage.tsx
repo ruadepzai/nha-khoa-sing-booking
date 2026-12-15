@@ -121,9 +121,9 @@ export const RequestsPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quản lý Yêu cầu Tái khám (FR09 — QT01)</Typography.Title>
+ <Typography.Title className="nks-page-title">Quản lý Yêu cầu Tái khám</Typography.Title>
           <Typography.Text type="secondary">
-            Chỉ định tái khám của bác sĩ (BR05, BR08) · Tự động khởi tạo tài khoản Web bệnh nhân & gửi Email nhắc 3 ngày (BR11)
+ Quản lý chỉ định tái khám của bác sĩ · Tự động gửi Email thông báo và nhắc lịch cho bệnh nhân
           </Typography.Text>
         </div>
         <Space>
@@ -160,7 +160,7 @@ export const RequestsPage: React.FC = () => {
           />
           <Select
             allowClear
-            placeholder="Lọc trạng thái (BR08)"
+ placeholder="Lọc trạng thái"
             style={{ width: 180 }}
             value={statusFilter}
             onChange={setStatusFilter}
@@ -216,7 +216,7 @@ export const RequestsPage: React.FC = () => {
                   {r.is_overdue && (
                     <div>
                       <Tag color="red" style={{ fontSize: 10 }}>
-                        Quá hạn (BR10)
+ Quá hạn
                       </Tag>
                     </div>
                   )}
@@ -224,7 +224,7 @@ export const RequestsPage: React.FC = () => {
               ),
             },
             {
-              title: 'Trạng thái (BR08)',
+ title: 'Trạng thái',
               dataIndex: 'status',
               render: (s, r: any) => {
                 const m = REQ_STATUS_META[s] || { label: s, color: 'default' };
@@ -269,7 +269,7 @@ export const RequestsPage: React.FC = () => {
       </Card>
 
       <Modal
-        title="Tạo chỉ định / Yêu cầu tái khám mới (FR09 — BR05)"
+ title="Tạo yêu cầu tái khám mới"
         open={createOpen}
         onCancel={() => setCreateOpen(false)}
         onOk={() => form.submit()}
@@ -291,12 +291,12 @@ export const RequestsPage: React.FC = () => {
               <Select options={doctors.map((d) => ({ label: `${d.full_name} (${d.branch_code})`, value: d.id }))} />
             </Form.Item>
           )}
-          <Form.Item label="Dịch vụ tái khám (BR02)" name="serviceId" rules={[{ required: true }]}>
+ <Form.Item label="Dịch vụ tái khám" name="serviceId" rules={[{ required: true }]}>
             <Select options={services.map((s) => ({ label: `${s.name} (${s.default_duration_min}p)`, value: s.id }))} />
           </Form.Item>
           <Space style={{ width: '100%' }}>
             <Form.Item
-              label="Ngày tái khám dự kiến (> hôm nay — BR05)"
+ label="Ngày tái khám dự kiến (từ ngày mai trở đi)"
               name="expectedDate"
               rules={[{ required: true }]}
             >

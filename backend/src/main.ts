@@ -28,7 +28,7 @@ async function bootstrap() {
   // Swagger OpenAPI documentation (WBS 3.4 & ADR-003)
   const swaggerCfg = new DocumentBuilder()
     .setTitle('Nha khoa Sing — API Đặt lịch Tái khám')
-    .setDescription('Hệ thống Website Đặt lịch Tái khám Chuỗi phòng khám Nha khoa Sing (4 chi nhánh Hà Nội) — 17 FR / 21 BR')
+    .setDescription('Hệ thống Website Đặt lịch Tái khám Chuỗi phòng khám Nha khoa Sing (4 chi nhánh Hà Nội)')
     .setVersion('1.0')
     .addBearerAuth()
     .build();

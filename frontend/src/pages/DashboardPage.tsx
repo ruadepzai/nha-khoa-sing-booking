@@ -67,7 +67,7 @@ export const DashboardPage: React.FC = () => {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      message.success('Đã xuất báo cáo Excel/CSV thành công (FR16)!');
+ message.success('Đã xuất báo cáo Excel/CSV thành công!');
     } catch (e) {
       message.error(getErrMsg(e));
     }
@@ -87,10 +87,10 @@ export const DashboardPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Dashboard & Báo cáo Thống kê (FR16)</Typography.Title>
+ <Typography.Title className="nks-page-title">Dashboard & Báo cáo Thống kê</Typography.Title>
           <Typography.Text type="secondary">
             {user?.roleCode === 'BRANCH_MANAGER'
-              ? `Phạm vi dữ liệu tự động khóa theo chi nhánh: ${user.branchName} (BR01)`
+ ? `Phạm vi dữ liệu tự động khóa theo chi nhánh: ${user.branchName}`
               : 'Tổng hợp số liệu tái khám toàn chuỗi 4 chi nhánh Nha khoa Sing tại Hà Nội'}
           </Typography.Text>
         </div>
@@ -139,7 +139,7 @@ export const DashboardPage: React.FC = () => {
         <Col xs={12} md={6}>
           <Card className="nks-kpi-card">
             <Statistic
-              title="Yêu cầu quá hạn (BR10)"
+ title="Yêu cầu quá hạn"
               value={kpi.overdue_count || 0}
               valueStyle={{ color: '#d97706' }}
               prefix={<ClockCircleOutlined />}
@@ -180,7 +180,7 @@ export const DashboardPage: React.FC = () => {
         </Col>
 
         <Col xs={24} lg={9}>
-          <Card className="nks-card" title="Cơ cấu trạng thái yêu cầu & Email (BR11)">
+ <Card className="nks-card" title="Cơ cấu trạng thái yêu cầu & Email">
             <div style={{ width: '100%', height: 200 }}>
               <ResponsiveContainer>
                 <PieChart>
@@ -197,7 +197,7 @@ export const DashboardPage: React.FC = () => {
               <Space style={{ justifyContent: 'space-between', width: '100%' }}>
                 <span>
                   <MailOutlined style={{ color: '#0b6e78', marginRight: 6 }} />
-                  <strong>Email tự động (FR15):</strong>
+ <strong>Email tự động:</strong>
                 </span>
                 <Space size={4}>
                   <Tag color="green">Đã gửi: {emailStats.sent || 0}</Tag>

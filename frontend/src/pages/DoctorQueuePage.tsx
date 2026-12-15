@@ -35,7 +35,7 @@ export const DoctorQueuePage: React.FC = () => {
       message.success(
         decision === 'APPROVED'
           ? 'Đã CHẤP THUẬN khám muộn! Lễ tân có thể hoàn tất tiếp nhận ngay.'
-          : 'Đã TỪ CHỐI khám muộn — lịch hẹn tự động chuyển Không đến và yêu cầu về Đang xử lý (BR14).',
+ : 'Đã TỪ CHỐI khám muộn — lịch hẹn tự động chuyển Không đến và yêu cầu về Đang xử lý.',
       );
       loadAll();
     } catch (e) {
@@ -49,7 +49,7 @@ export const DoctorQueuePage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Hàng chờ khám của Bác sĩ & Phê duyệt đến trễ (BR14, BR20)</Typography.Title>
+ <Typography.Title className="nks-page-title">Hàng chờ khám & Phê duyệt đến trễ</Typography.Title>
           <Typography.Text type="secondary">
             Danh sách bệnh nhân đã tiếp nhận (Check-in) sắp xếp theo thứ tự giờ hẹn và yêu cầu duyệt khám muộn &gt;15 phút
           </Typography.Text>
@@ -65,7 +65,7 @@ export const DoctorQueuePage: React.FC = () => {
             className="nks-card"
             title={
               <Space>
-                <span>Danh sách chờ khám hôm nay (BR20)</span>
+ <span>Danh sách chờ khám hôm nay</span>
                 <Badge count={queue.length} style={{ backgroundColor: '#0b6e78' }} />
               </Space>
             }
@@ -117,7 +117,7 @@ export const DoctorQueuePage: React.FC = () => {
             className="nks-card"
             title={
               <Space>
-                <span>Yêu cầu phê duyệt khám muộn &gt;15p (BR14)</span>
+ <span>Yêu cầu phê duyệt khám muộn (&gt;15 phút)</span>
                 <Badge count={pendingApprovals.length} />
               </Space>
             }
@@ -143,7 +143,7 @@ export const DoctorQueuePage: React.FC = () => {
                         <Button size="small" type="primary" icon={<CheckOutlined />} onClick={() => decide(la.id, 'APPROVED')}>
                           Chấp thuận nhận khám
                         </Button>
-                        <Popconfirm title="Từ chối sẽ chuyển lịch sang Không đến (BR14)?" onConfirm={() => decide(la.id, 'REJECTED')}>
+ <Popconfirm title="Từ chối sẽ chuyển lịch sang Không đến?" onConfirm={() => decide(la.id, 'REJECTED')}>
                           <Button size="small" danger icon={<CloseOutlined />}>
                             Từ chối (Không đến)
                           </Button>

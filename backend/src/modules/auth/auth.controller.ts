@@ -7,7 +7,7 @@ import { RolesGuard } from '../../common/roles.guard';
 import { CurrentUser, Roles } from '../../common/decorators';
 import { AuthUser, ROLE_CODES, RoleCode } from '../../common/constants';
 
-@ApiTags('FR01 & FR02 — Xác thực, Tài khoản & Phân quyền RBAC')
+@ApiTags('Xác thực, Tài khoản & Phân quyền RBAC')
 @Controller()
 export class AuthController {
   constructor(private readonly authService: AuthService) {}

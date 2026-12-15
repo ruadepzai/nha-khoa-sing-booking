@@ -174,7 +174,7 @@ export class CheckinService {
       );
       const targetSlot = slotRes.rows[0];
       if (!targetSlot) {
-        throw new ConflictException(`Chi nhánh hiện tại không có khung giờ ${stStr} đang hoạt động để chuyển cơ sở (BR19).`);
+ throw new ConflictException(`Chi nhánh hiện tại không có khung giờ ${stStr} đang hoạt động để chuyển cơ sở.`);
       }
 
       // Kiểm tra chi nhánh đích có ít nhất 1 bác sĩ đang làm việc và trống đúng giờ hẹn đó
@@ -199,7 +199,7 @@ export class CheckinService {
       );
       if (freeDocRes.rows.length === 0) {
         throw new ConflictException(
-          `Chi nhánh hiện tại đã hết bác sĩ trống vào khung giờ ${stStr}. Không thể thực hiện chuyển cơ sở (BR19).`,
+ `Chi nhánh hiện tại đã hết bác sĩ trống vào khung giờ ${stStr}. Không thể thực hiện chuyển cơ sở.`,
         );
       }
 
@@ -233,7 +233,7 @@ export class CheckinService {
       // 3. Ghi lịch sử BRANCH_TRANSFER & Audit Log
       await tx.query(
         `INSERT INTO appointment_histories (appointment_id, action_type, old_data, new_data, reason, requested_by_type, performed_by)
-         VALUES ($1, 'BRANCH_TRANSFER', $2, $3, 'Chuyển cơ sở nguyên tử trong ngày (BR19)', 'RECEPTIONIST', $4)`,
+ VALUES ($1, 'BRANCH_TRANSFER', $2, $3, 'Chuyển cơ sở nguyên tử trong ngày', 'RECEPTIONIST', $4)`,
         [
           newAppt.id,
           JSON.stringify({ oldAppointmentId: oldAppt.id, oldBranchId: oldAppt.branch_id }),
@@ -258,7 +258,7 @@ export class CheckinService {
       );
 
       return {
-        message: 'Chuyển cơ sở nguyên tử thành công (BR19). Vui lòng gán bác sĩ trống tại chi nhánh hiện tại để tiếp nhận!',
+ message: 'Chuyển cơ sở nguyên tử thành công. Vui lòng gán bác sĩ trống tại chi nhánh hiện tại để tiếp nhận!',
         cancelledAppointmentId: oldAppt.id,
         newAppointment: newAppt,
         suggestedDoctor: freeDocRes.rows[0],
@@ -287,15 +287,15 @@ export class CheckinService {
       if (!appt) throw new NotFoundException('Không tìm thấy lịch hẹn.');
 
       if (actor.roleCode === ROLE_CODES.RECEPTIONIST && appt.branch_id !== actor.branchId) {
-        throw new ForbiddenException('Không có quyền check-in lịch hẹn của chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền check-in lịch hẹn của chi nhánh khác.');
       }
 
       // BR17: Chặn check-in lặp
       if (appt.status === 'CHECKED_IN') {
-        throw new ConflictException('Lịch hẹn này đã được tiếp nhận (Check-in) trước đó (BR17).');
+ throw new ConflictException('Lịch hẹn này đã được tiếp nhận (Check-in) trước đó.');
       }
       if (!['BOOKED', 'CONFIRMED'].includes(appt.status)) {
-        throw new BadRequestException(`Không thể check-in lịch hẹn đang ở trạng thái "${appt.status}" (BR17).`);
+ throw new BadRequestException(`Không thể check-in lịch hẹn đang ở trạng thái "${appt.status}".`);
       }
 
       // Nếu truyền doctorId kèm theo khi check-in -> gán luôn (BR16)
@@ -306,7 +306,7 @@ export class CheckinService {
       }
       // BR16: Bắt buộc phải đã gán bác sĩ trước khi ghi nhận Đã đến
       if (!assignedDocId) {
-        throw new BadRequestException('Lịch hẹn chưa được gán bác sĩ phụ trách. Vui lòng gán bác sĩ trống cùng giờ trước khi tiếp nhận (BR16).');
+ throw new BadRequestException('Lịch hẹn chưa được gán bác sĩ phụ trách. Vui lòng gán bác sĩ trống cùng giờ trước khi tiếp nhận.');
       }
 
       // BR13 & BR14: Kiểm tra khung tiếp nhận [-30 phút, +15 phút]
@@ -321,7 +321,7 @@ export class CheckinService {
 
       if (diffMinutes < -30) {
         throw new BadRequestException(
-          `Bệnh nhân đến sớm hơn 30 phút (sớm ${Math.abs(diffMinutes)} phút — BR13). Vui lòng mời bệnh nhân chờ đến khung giờ tiếp nhận.`,
+ `Bệnh nhân đến sớm hơn 30 phút (sớm ${Math.abs(diffMinutes)} phút). Vui lòng mời bệnh nhân chờ đến khung giờ tiếp nhận.`,
         );
       }
 
@@ -337,7 +337,7 @@ export class CheckinService {
           throw new ConflictException({
             code: 'LATE_APPROVAL_REQUIRED',
             lateMinutes: diffMinutes,
-            message: `Bệnh nhân đến trễ ${diffMinutes} phút (> 15 phút — BR14). Bắt buộc gửi yêu cầu bác sĩ phê duyệt khám muộn trước khi tiếp nhận!`,
+ message: `Bệnh nhân đến trễ ${diffMinutes} phút (> 15 phút). Bắt buộc gửi yêu cầu bác sĩ phê duyệt khám muộn trước khi tiếp nhận!`,
           });
         }
       }
@@ -356,7 +356,7 @@ export class CheckinService {
 
       await tx.query(
         `INSERT INTO appointment_histories (appointment_id, action_type, old_data, new_data, reason, requested_by_type, performed_by)
-         VALUES ($1, 'CHECKIN', $2, $3, 'Tiếp nhận bệnh nhân thành công (BR20)', 'RECEPTIONIST', $4)`,
+ VALUES ($1, 'CHECKIN', $2, $3, 'Tiếp nhận bệnh nhân thành công', 'RECEPTIONIST', $4)`,
         [appt.id, JSON.stringify({ status: appt.status }), JSON.stringify({ status: 'CHECKED_IN', doctorId: assignedDocId }), actor.userId],
       );
 
@@ -376,7 +376,7 @@ export class CheckinService {
       );
 
       return {
-        message: 'Tiếp nhận bệnh nhân thành công! Yêu cầu đã chuyển Hoàn thành và bệnh nhân đã vào hàng chờ khám của bác sĩ (BR20).',
+ message: 'Tiếp nhận bệnh nhân thành công! Yêu cầu đã chuyển Hoàn thành và bệnh nhân đã vào hàng chờ khám của bác sĩ.',
         appointment: upd.rows[0],
       };
     });
@@ -447,7 +447,7 @@ export class CheckinService {
       const la = (await tx.query(`SELECT * FROM late_approvals WHERE id = $1 FOR UPDATE`, [id])).rows[0];
       if (!la) throw new NotFoundException('Không tìm thấy yêu cầu phê duyệt khám muộn.');
       if (actor.roleCode === ROLE_CODES.DOCTOR && la.doctor_id !== actor.doctorId) {
-        throw new ForbiddenException('Chỉ bác sĩ phụ trách lịch hẹn mới có quyền phê duyệt khám muộn này (BR14).');
+ throw new ForbiddenException('Chỉ bác sĩ phụ trách lịch hẹn mới có quyền phê duyệt khám muộn này.');
       }
 
       const upd = await tx.query(
@@ -459,11 +459,11 @@ export class CheckinService {
 
       // BR14: Nếu bác sĩ TỪ CHỐI -> tự động chuyển lịch sang NO_SHOW và trả yêu cầu về IN_PROGRESS (BR09)
       if (decision === 'REJECTED' && appt && ['BOOKED', 'CONFIRMED'].includes(appt.status)) {
-        await tx.query(`UPDATE appointments SET status = 'NO_SHOW', cancel_reason = 'Bác sĩ từ chối nhận khám muộn >15p (BR14)', updated_at = NOW() WHERE id = $1`, [appt.id]);
+ await tx.query(`UPDATE appointments SET status = 'NO_SHOW', cancel_reason = 'Bác sĩ từ chối nhận khám muộn >15p', updated_at = NOW() WHERE id = $1`, [appt.id]);
         await tx.query(`UPDATE followup_requests SET status = 'IN_PROGRESS', updated_at = NOW() WHERE id = $1`, [appt.request_id]);
         await tx.query(
           `INSERT INTO appointment_histories (appointment_id, action_type, old_data, new_data, reason, requested_by_type, performed_by)
-           VALUES ($1, 'NO_SHOW', $2, $3, 'Bác sĩ từ chối nhận khám muộn >15p (BR14)', 'DOCTOR', $4)`,
+ VALUES ($1, 'NO_SHOW', $2, $3, 'Bác sĩ từ chối nhận khám muộn >15p', 'DOCTOR', $4)`,
           [appt.id, JSON.stringify({ status: appt.status }), JSON.stringify({ status: 'NO_SHOW' }), actor.userId],
         );
       }
@@ -567,7 +567,7 @@ export class CheckinService {
 
         await tx.query(
           `UPDATE appointments SET status = 'NO_SHOW', cancel_reason = $1, updated_at = NOW() WHERE id = $2`,
-          [note || 'Chốt Không đến cuối ngày (BR21)', id],
+ [note || 'Chốt Không đến cuối ngày', id],
         );
         // BR09: Yêu cầu tái khám quay về IN_PROGRESS để theo dõi quá hạn / gọi lại
         await tx.query(`UPDATE followup_requests SET status = 'IN_PROGRESS', updated_at = NOW() WHERE id = $1`, [appt.request_id]);
@@ -575,7 +575,7 @@ export class CheckinService {
         await tx.query(
           `INSERT INTO appointment_histories (appointment_id, action_type, old_data, new_data, reason, requested_by_type, performed_by)
            VALUES ($1, 'NO_SHOW', $2, $3, $4, 'RECEPTIONIST', $5)`,
-          [id, JSON.stringify({ status: appt.status }), JSON.stringify({ status: 'NO_SHOW' }), note || 'Chốt Không đến cuối ngày (BR21)', actor.userId],
+ [id, JSON.stringify({ status: appt.status }), JSON.stringify({ status: 'NO_SHOW' }), note || 'Chốt Không đến cuối ngày', actor.userId],
         );
 
         await this.audit.log(
@@ -664,7 +664,7 @@ export class CheckinService {
     const cntRes = await this.db.query<{ cnt: string }>(`SELECT COUNT(*)::text AS cnt FROM manual_call_logs WHERE request_id = $1`, [dto.requestId]);
     const nextAttempt = Number(cntRes.rows[0]?.cnt || 0) + 1;
     if (nextAttempt > 3) {
-      throw new BadRequestException('Đã đạt tối đa 3 lần gọi điện liên hệ thủ công cho yêu cầu này (QT02).');
+ throw new BadRequestException('Đã đạt tối đa 3 lần gọi điện liên hệ thủ công cho yêu cầu này.');
     }
 
     const ins = await this.db.query(

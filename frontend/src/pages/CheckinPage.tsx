@@ -104,14 +104,14 @@ export const CheckinPage: React.FC = () => {
       const data = e?.response?.data;
       if (data?.code === 'LATE_APPROVAL_REQUIRED') {
         Modal.confirm({
-          title: 'Bệnh nhân đến trễ > 15 phút (BR14)',
+ title: 'Bệnh nhân đến trễ > 15 phút',
           icon: <ExclamationCircleOutlined />,
           content: `${data.message} Bạn có muốn gửi yêu cầu phê duyệt khám muộn ngay tới bác sĩ phụ trách không?`,
           okText: 'Gửi bác sĩ phê duyệt',
           cancelText: 'Đóng',
           onOk: async () => {
             await api.post(`/checkin/${appt.id}/late-approval`, { lateMinutes: data.lateMinutes || 25 });
-            message.info('Đã gửi yêu cầu phê duyệt khám muộn tới bác sĩ (BR14)! Chờ bác sĩ đồng ý để tiếp tục check-in.');
+ message.info('Đã gửi yêu cầu phê duyệt khám muộn tới bác sĩ! Chờ bác sĩ đồng ý để tiếp tục check-in.');
             doLookup();
           },
         });
@@ -139,7 +139,7 @@ export const CheckinPage: React.FC = () => {
     if (!assignDocId || !assignModal) return;
     try {
       await api.patch(`/appointments/${assignModal.id}/assign-doctor`, { doctorId: assignDocId });
-      message.success('Đã gán bác sĩ trống cùng giờ thành công (BR16)!');
+ message.success('Đã gán bác sĩ trống cùng giờ thành công!');
       setAssignModal(null);
       setAssignDocId(undefined);
       doLookup();
@@ -152,7 +152,7 @@ export const CheckinPage: React.FC = () => {
     if (selectedNoShowIds.length === 0) return;
     try {
       const res = await api.post('/checkin/mark-no-show', { appointmentIds: selectedNoShowIds });
-      message.success(`Đã chốt Không đến (BR21) cho ${res.data.count} lịch hẹn và hoàn yêu cầu về Đang xử lý!`);
+ message.success(`Đã chốt Không đến cho ${res.data.count} lịch hẹn và hoàn yêu cầu về Đang xử lý!`);
       setSelectedNoShowIds([]);
       loadEod();
       doLookup();
@@ -165,10 +165,10 @@ export const CheckinPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quầy Tiếp nhận Bệnh nhân — Check-in (FR13 — QT05)</Typography.Title>
+ <Typography.Title className="nks-page-title">Tiếp nhận Bệnh nhân (Check-in)</Typography.Title>
           <Typography.Text type="secondary">
-            Đầy đủ 9 quy tắc nghiệp vụ tiếp nhận: Khung -30/+15p (BR13), Duyệt muộn (BR14), Sai CN ẩn PII (BR15), Gán BS (BR16),
-            Đặt thay trong ngày (BR18), Chuyển cơ sở nguyên tử (BR19), Chốt Không đến cuối ngày (BR21)
+ Tiếp nhận bệnh nhân theo khung giờ -30/+15 phút, phê duyệt khám muộn, hỗ trợ chuyển cơ sở,
+ gán bác sĩ trực, đặt thay trong ngày và chốt danh sách không đến cuối ngày
           </Typography.Text>
         </div>
         <Space>
@@ -224,8 +224,8 @@ export const CheckinPage: React.FC = () => {
                         optionType="button"
                         options={[
                           { label: 'Đúng khung (0p)', value: 'ontime' },
-                          { label: 'Sớm 40p (BR13)', value: 'early' },
-                          { label: 'Trễ 25p (BR14)', value: 'late' },
+ { label: 'Đến sớm 40 phút', value: 'early' },
+ { label: 'Đến trễ 25 phút', value: 'late' },
                           { label: 'Giờ thực tế', value: 'realtime' },
                         ]}
                       />
@@ -237,15 +237,15 @@ export const CheckinPage: React.FC = () => {
                     <Alert
                       type="warning"
                       showIcon
-                      message={<strong>Phát hiện sai chi nhánh (BR15 — ẩn thông tin cá nhân): {lookupData.wrongBranchAlert.message}</strong>}
-                      description="Để bảo mật dữ liệu liên chi nhánh (BR01/BR15), hệ thống không hiển thị PII, bác sĩ hay dịch vụ của chi nhánh khác. Nếu bệnh nhân muốn khám tại chi nhánh hiện tại, nhấn nút Chuyển cơ sở nguyên tử (BR19)."
+ message={<strong>Phát hiện bệnh nhân đặt lịch tại chi nhánh khác: {lookupData.wrongBranchAlert.message}</strong>}
+ description="Để bảo mật thông tin bệnh nhân giữa các chi nhánh, hệ thống chỉ hiển thị tên chi nhánh và giờ hẹn. Nếu bệnh nhân muốn khám tại cơ sở hiện tại, nhấn nút Chuyển cơ sở."
                       action={
                         <Button
                           type="primary"
                           icon={<SwapOutlined />}
                           onClick={() => handleTransferBranch(lookupData.wrongBranchAlert.appointmentId)}
                         >
-                          Chuyển cơ sở nguyên tử (BR19)
+ Chuyển cơ sở
                         </Button>
                       }
                     />
@@ -256,7 +256,7 @@ export const CheckinPage: React.FC = () => {
                     <Alert
                       type="info"
                       showIcon
-                      message="Tìm thấy yêu cầu tái khám Đang xử lý đến hạn hôm nay / quá hạn — Hỗ trợ đặt thay lịch trong ngày (BR18)"
+ message="Tìm thấy yêu cầu tái khám Đang xử lý đến hạn hôm nay / quá hạn — Hỗ trợ đặt thay lịch trong ngày"
                       description={
                         <Space direction="vertical" style={{ width: '100%', marginTop: 6 }}>
                           {lookupData.eligibleSameDayRequests.map((fr: any) => (
@@ -266,7 +266,7 @@ export const CheckinPage: React.FC = () => {
                                 {fr.expected_date_str})
                               </span>
                               <Button size="small" type="primary" onClick={() => setSameDayReq(fr)}>
-                                Đặt thay lịch trong ngày (BR18)
+ Đặt thay lịch trong ngày
                               </Button>
                             </Space>
                           ))}
@@ -299,7 +299,7 @@ export const CheckinPage: React.FC = () => {
                       {
                         title: 'Bác sĩ',
                         dataIndex: 'doctor_name',
-                        render: (v) => v || <Tag color="orange">Chưa gán BS (BR16)</Tag>,
+ render: (v) => v || <Tag color="orange">Chưa gán bác sĩ</Tag>,
                       },
                       {
                         title: 'Trạng thái',
@@ -333,7 +333,7 @@ export const CheckinPage: React.FC = () => {
                                     setAssignDocId(undefined);
                                   }}
                                 >
-                                  Gán BS (BR16)
+ Gán bác sĩ
                                 </Button>
                               )}
                               <Button
@@ -354,12 +354,12 @@ export const CheckinPage: React.FC = () => {
             },
             {
               key: 'eod',
-              label: `Chốt Không đến cuối ngày — BR21 (${eodPending.length})`,
+ label: `Chốt Không đến cuối ngày (${eodPending.length})`,
               children: (
                 <Space direction="vertical" style={{ width: '100%' }} size={12}>
                   <Space style={{ justifyContent: 'space-between', width: '100%' }}>
                     <Typography.Text type="secondary">
-                      Danh sách lịch hẹn đến ngày hôm nay nhưng chưa tiếp nhận. Chốt Không đến sẽ tự động hoàn yêu cầu về Đang xử lý (BR09).
+ Danh sách lịch hẹn đến ngày hôm nay nhưng chưa tiếp nhận. Chốt Không đến sẽ tự động hoàn yêu cầu về Đang xử lý.
                     </Typography.Text>
                     <Button
                       danger
@@ -395,7 +395,7 @@ export const CheckinPage: React.FC = () => {
       </Card>
 
       <Modal
-        title={`Gán bác sĩ trống cùng giờ — ${assignModal?.appointment_code || ''} (BR16)`}
+ title={`Gán bác sĩ trống cùng giờ — ${assignModal?.appointment_code || ''}`}
         open={!!assignModal}
         onCancel={() => setAssignModal(null)}
         onOk={handleAssignDoctor}
@@ -415,7 +415,7 @@ export const CheckinPage: React.FC = () => {
       <SlotPickerModal
         open={!!sameDayReq}
         mode="book"
-        title={`Đặt thay lịch trong ngày (BR18) — ${sameDayReq?.patient_name || ''}`}
+ title={`Đặt thay lịch trong ngày — ${sameDayReq?.patient_name || ''}`}
         requestId={sameDayReq?.id}
         defaultBranchId={activeBranchId}
         defaultDate={new Date().toISOString().slice(0, 10)}

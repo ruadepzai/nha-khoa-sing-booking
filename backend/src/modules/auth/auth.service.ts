@@ -82,7 +82,7 @@ export class AuthService {
     if (user.locked_until && new Date(user.locked_until).getTime() > Date.now()) {
       const remainMin = Math.ceil((new Date(user.locked_until).getTime() - Date.now()) / 60000);
       throw new ForbiddenException(
-        `Tài khoản đang bị tạm khóa do nhập sai mật khẩu 5 lần liên tiếp (BR04). Vui lòng thử lại sau khoảng ${remainMin} phút.`,
+ `Tài khoản đang bị tạm khóa do nhập sai mật khẩu 5 lần liên tiếp. Vui lòng thử lại sau khoảng ${remainMin} phút.`,
       );
     }
 
@@ -106,7 +106,7 @@ export class AuthService {
           ipAddress: ip,
         });
         throw new ForbiddenException(
-          'Bạn đã nhập sai mật khẩu 5 lần liên tiếp. Tài khoản bị khóa tạm thời trong 15 phút (BR04).',
+ 'Bạn đã nhập sai mật khẩu 5 lần liên tiếp. Tài khoản bị khóa tạm thời trong 15 phút.',
         );
       } else {
         await this.db.query(
@@ -348,7 +348,7 @@ export class AuthService {
       ([ROLE_CODES.BRANCH_MANAGER, ROLE_CODES.DOCTOR, ROLE_CODES.RECEPTIONIST] as string[]).includes(dto.roleCode) &&
       !targetBranchId
     ) {
-      throw new BadRequestException('Vai trò Quản lý chi nhánh, Bác sĩ và Lễ tân bắt buộc phải gắn với một chi nhánh (BR01).');
+ throw new BadRequestException('Vai trò Quản lý chi nhánh, Bác sĩ và Lễ tân bắt buộc phải gắn với một chi nhánh.');
     }
 
     const roleRow = (await this.db.query(`SELECT id FROM roles WHERE code = $1`, [dto.roleCode])).rows[0];
@@ -410,7 +410,7 @@ export class AuthService {
     if (!existing) throw new NotFoundException('Không tìm thấy tài khoản.');
 
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && existing.branch_id !== actor.branchId) {
-      throw new ForbiddenException('Không thể cập nhật tài khoản thuộc chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không thể cập nhật tài khoản thuộc chi nhánh khác.');
     }
 
     let nextRoleId = existing.role_id;

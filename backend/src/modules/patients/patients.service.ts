@@ -85,10 +85,10 @@ export class PatientsService {
         actor.roleCode === ROLE_CODES.DOCTOR) &&
       pat.branch_id !== actor.branchId
     ) {
-      throw new ForbiddenException('Không có quyền truy cập chi tiết hồ sơ bệnh nhân của chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền truy cập chi tiết hồ sơ bệnh nhân của chi nhánh khác.');
     }
     if (actor.roleCode === ROLE_CODES.PATIENT && pat.id !== actor.patientId) {
-      throw new ForbiddenException('Bệnh nhân chỉ được xem hồ sơ cá nhân của chính mình (NF04).');
+ throw new ForbiddenException('Bệnh nhân chỉ được xem hồ sơ cá nhân của chính mình.');
     }
 
     const requests = (
@@ -216,7 +216,7 @@ export class PatientsService {
     return {
       ...created,
       warning: !email
-        ? 'Cảnh báo (BR11): Hồ sơ chưa có Email — bệnh nhân sẽ không nhận được Email nhắc lịch tự động, lễ tân cần theo dõi gọi điện thủ công.'
+ ? 'Cảnh báo: Hồ sơ chưa có Email — bệnh nhân sẽ không nhận được Email nhắc lịch tự động, lễ tân cần theo dõi gọi điện thủ công.'
         : null,
     };
   }
@@ -238,7 +238,7 @@ export class PatientsService {
     if (!existing) throw new NotFoundException('Không tìm thấy hồ sơ bệnh nhân.');
 
     if (actor.roleCode === ROLE_CODES.RECEPTIONIST && existing.branch_id !== actor.branchId) {
-      throw new ForbiddenException('Không có quyền sửa hồ sơ bệnh nhân thuộc chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền sửa hồ sơ bệnh nhân thuộc chi nhánh khác.');
     }
 
     const email = dto.email !== undefined ? (dto.email ? dto.email.trim().toLowerCase() : null) : existing.email;
@@ -271,7 +271,7 @@ export class PatientsService {
     return {
       ...updated,
       warning: !email
-        ? 'Cảnh báo (BR11): Hồ sơ chưa có Email — bệnh nhân sẽ không nhận được Email nhắc lịch tự động.'
+ ? 'Cảnh báo: Hồ sơ chưa có Email — bệnh nhân sẽ không nhận được Email nhắc lịch tự động.'
         : null,
     };
   }

@@ -71,12 +71,12 @@ export const AppointmentsPage: React.FC = () => {
 
   const handleCancel = async () => {
     if (!cancelReason.trim()) {
-      message.warning('Bắt buộc nhập lý do hủy lịch hẹn (BR07).');
+ message.warning('Bắt buộc nhập lý do hủy lịch hẹn.');
       return;
     }
     try {
       await api.patch(`/appointments/${cancelTarget.id}/cancel`, { cancelReason });
-      message.success('Đã hủy lịch hẹn và hoàn trạng thái yêu cầu về Đang xử lý (BR09).');
+ message.success('Đã hủy lịch hẹn và hoàn trạng thái yêu cầu về Đang xử lý.');
       setCancelTarget(null);
       setCancelReason('');
       loadAll();
@@ -89,7 +89,7 @@ export const AppointmentsPage: React.FC = () => {
     if (!assignDocId) return;
     try {
       await api.patch(`/appointments/${assignTarget.id}/assign-doctor`, { doctorId: assignDocId });
-      message.success('Đã gán bác sĩ và xác nhận lịch hẹn (BR16)!');
+ message.success('Đã gán bác sĩ và xác nhận lịch hẹn!');
       setAssignTarget(null);
       setAssignDocId(undefined);
       loadAll();
@@ -111,9 +111,9 @@ export const AppointmentsPage: React.FC = () => {
     <div>
       <div className="nks-page-header">
         <div>
-          <Typography.Title className="nks-page-title">Quản lý Lịch hẹn Tái khám (FR10, FR11, FR12)</Typography.Title>
+ <Typography.Title className="nks-page-title">Quản lý Lịch hẹn Tái khám</Typography.Title>
           <Typography.Text type="secondary">
-            Theo dõi lịch hẹn toàn quy trình, gán bác sĩ (BR16), đổi/hủy lịch (BR07, BR09) và xem lịch sử biến động
+ Theo dõi lịch hẹn, gán bác sĩ phụ trách, hỗ trợ đổi/hủy lịch và xem lịch sử thay đổi
           </Typography.Text>
         </div>
         <Button icon={<ReloadOutlined />} onClick={loadAll}>
@@ -133,7 +133,7 @@ export const AppointmentsPage: React.FC = () => {
           />
           <Select
             allowClear
-            placeholder="Lọc trạng thái (BR09)"
+ placeholder="Lọc trạng thái"
             style={{ width: 200 }}
             value={statusFilter}
             onChange={setStatusFilter}
@@ -186,7 +186,7 @@ export const AppointmentsPage: React.FC = () => {
               render: (v) => v || <Tag color="orange">Chưa gán BS</Tag>,
             },
             {
-              title: 'Trạng thái (BR09)',
+ title: 'Trạng thái',
               dataIndex: 'status',
               render: (s, r: any) => {
                 const m = APPT_STATUS_META[s] || { label: s, color: 'default' };
@@ -251,7 +251,7 @@ export const AppointmentsPage: React.FC = () => {
       />
 
       <Modal
-        title={`Hủy lịch hẹn ${cancelTarget?.appointment_code || ''} (BR07 & BR09)`}
+ title={`Hủy lịch hẹn ${cancelTarget?.appointment_code || ''}`}
         open={!!cancelTarget}
         onCancel={() => setCancelTarget(null)}
         onOk={handleCancel}
@@ -263,14 +263,14 @@ export const AppointmentsPage: React.FC = () => {
         </Typography.Paragraph>
         <Input.TextArea
           rows={3}
-          placeholder="Nhập lý do hủy bắt buộc (BR07)..."
+ placeholder="Nhập lý do hủy bắt buộc..."
           value={cancelReason}
           onChange={(e) => setCancelReason(e.target.value)}
         />
       </Modal>
 
       <Modal
-        title={`Gán bác sĩ phụ trách — ${assignTarget?.appointment_code || ''} (BR16)`}
+ title={`Gán bác sĩ phụ trách — ${assignTarget?.appointment_code || ''}`}
         open={!!assignTarget}
         onCancel={() => setAssignTarget(null)}
         onOk={handleAssign}

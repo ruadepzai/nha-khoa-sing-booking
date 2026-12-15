@@ -6,7 +6,7 @@ import { RolesGuard } from '../../common/roles.guard';
 import { Roles } from '../../common/decorators';
 import { ROLE_CODES } from '../../common/constants';
 
-@ApiTags('FR17 — Nhật ký kiểm toán (Audit Log)')
+@ApiTags('Nhật ký kiểm toán (Audit Log)')
 @ApiBearerAuth()
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('audit-logs')

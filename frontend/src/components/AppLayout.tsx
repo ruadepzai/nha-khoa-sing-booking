@@ -308,7 +308,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       </Layout>
 
       <Modal
-        title="Cập nhật thông tin cá nhân (FR01)"
+ title="Cập nhật thông tin cá nhân"
         open={profileOpen}
         onCancel={() => setProfileOpen(false)}
         onOk={() => profileForm.submit()}
@@ -326,7 +326,7 @@ export const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children })
       </Modal>
 
       <Modal
-        title="Đổi mật khẩu cá nhân (FR01)"
+ title="Đổi mật khẩu cá nhân"
         open={pwdOpen}
         onCancel={() => setPwdOpen(false)}
         onOk={() => pwdForm.submit()}

@@ -74,7 +74,7 @@ export class CatalogService {
 
     // BR01: Quản lý chi nhánh chỉ được sửa chi nhánh mình phụ trách
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && actor.branchId !== id) {
-      throw new ForbiddenException('Bạn chỉ được phép chỉnh sửa thông tin chi nhánh mình phụ trách (BR01).');
+ throw new ForbiddenException('Bạn chỉ được phép chỉnh sửa thông tin chi nhánh mình phụ trách.');
     }
 
     const openTime = dto.openTime || existing.open_time;
@@ -128,7 +128,7 @@ export class CatalogService {
       ...updated,
       warning:
         affectedFutureAppointments > 0
-          ? `Lưu ý (BR03): Chi nhánh hiện còn ${affectedFutureAppointments} lịch hẹn tương lai đang mở cần điều phối.`
+ ? `Lưu ý: Chi nhánh hiện còn ${affectedFutureAppointments} lịch hẹn tương lai đang mở cần điều phối.`
           : null,
     };
   }
@@ -154,7 +154,7 @@ export class CatalogService {
     const targetBranch = actor.roleCode === ROLE_CODES.BRANCH_MANAGER ? actor.branchId : dto.branchId;
     if (!targetBranch) throw new BadRequestException('Vui lòng chọn chi nhánh.');
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && dto.branchId && dto.branchId !== actor.branchId) {
-      throw new ForbiddenException('Quản lý chi nhánh chỉ được cấu hình khung giờ của chi nhánh mình (BR01).');
+ throw new ForbiddenException('Quản lý chi nhánh chỉ được cấu hình khung giờ của chi nhánh mình.');
     }
     if (dto.startTime >= dto.endTime) {
       throw new BadRequestException('Giờ bắt đầu phải nhỏ hơn giờ kết thúc.');
@@ -187,7 +187,7 @@ export class CatalogService {
     const existing = (await this.db.query(`SELECT * FROM time_slots WHERE id = $1`, [id])).rows[0];
     if (!existing) throw new NotFoundException('Không tìm thấy khung giờ.');
     if (actor.roleCode === ROLE_CODES.BRANCH_MANAGER && existing.branch_id !== actor.branchId) {
-      throw new ForbiddenException('Không có quyền chỉnh sửa khung giờ của chi nhánh khác (BR01).');
+ throw new ForbiddenException('Không có quyền chỉnh sửa khung giờ của chi nhánh khác.');
     }
 
     const st = dto.startTime || existing.start_time;
@@ -222,7 +222,7 @@ export class CatalogService {
     });
     return {
       ...updated,
-      warning: affected > 0 ? `Cảnh báo (BR03): Khung giờ đang có ${affected} lịch hẹn tương lai bị ảnh hưởng.` : null,
+ warning: affected > 0 ? `Cảnh báo: Khung giờ đang có ${affected} lịch hẹn tương lai bị ảnh hưởng.` : null,
     };
   }
 
