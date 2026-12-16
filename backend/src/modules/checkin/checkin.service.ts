@@ -78,7 +78,7 @@ export class CheckinService {
       message: string;
     } | null = null;
 
-    if (q && localAppts.length === 0) {
+    if (q) {
       const otherRes = await this.db.query(
         `SELECT a.id, b.name AS branch_name, TO_CHAR(a.start_time, 'HH24:MI') AS start_time
          FROM appointments a
@@ -87,9 +87,10 @@ export class CheckinService {
          WHERE a.branch_id <> $1
            AND a.appointment_date = $2::date
            AND a.status IN ('BOOKED', 'CONFIRMED')
-           AND (a.appointment_code ILIKE $3 OR pat.phone = $4 OR pat.full_name ILIKE $3)
+           AND (a.appointment_code ILIKE $3 OR pat.phone ILIKE $3 OR pat.full_name ILIKE $3)
+         ORDER BY a.start_time ASC
          LIMIT 1`,
-        [myBranchId, todayStr, `%${q}%`, q],
+        [myBranchId, todayStr, `%${q}%`],
       );
       if (otherRes.rows[0]) {
         const hit = otherRes.rows[0];
