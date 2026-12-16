@@ -141,7 +141,7 @@ export const PatientPortalPage: React.FC = () => {
                             </div>
                             <Space style={{ marginTop: 12 }} wrap>
                               <Button type="primary" icon={<CalendarOutlined />} onClick={() => setBookReq(r)}>
-                                Đặt lịch ngay (3 bước)
+                                Đặt lịch ngay
                               </Button>
                               <Button
                                 icon={<CustomerServiceOutlined />}
