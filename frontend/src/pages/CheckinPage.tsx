@@ -180,7 +180,7 @@ export const CheckinPage: React.FC = () => {
                 setActiveBranchId(v);
                 doLookup(searchQ, v);
               }}
-              options={branches.map((b) => ({ label: b.name, value: b.id }))}
+              options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))}
             />
           )}
           <Button icon={<ReloadOutlined />} onClick={() => doLookup()}>

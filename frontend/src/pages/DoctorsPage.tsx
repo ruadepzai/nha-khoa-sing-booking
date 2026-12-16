@@ -277,7 +277,7 @@ export const DoctorsPage: React.FC = () => {
  <Form.Item label="Chi nhánh công tác" name="branchId" rules={[{ required: true }]}>
             <Select
               disabled={user?.roleCode === 'BRANCH_MANAGER'}
-              options={branches.map((b) => ({ label: b.name, value: b.id }))}
+              options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))}
             />
           </Form.Item>
           <Form.Item label="Chuyên khoa" name="specialty" rules={[{ required: true }]}>

@@ -231,7 +231,7 @@ export const CatalogPage: React.FC = () => {
                       style={{ width: 260 }}
                       value={slotBranchFilter}
                       onChange={setSlotBranchFilter}
-                      options={branches.map((b) => ({ label: b.name, value: b.id }))}
+                      options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))}
                     />
                     {canEditSlots && (
                       <Button
@@ -403,7 +403,7 @@ export const CatalogPage: React.FC = () => {
       >
         <Form form={slotForm} layout="vertical" onFinish={saveSlot}>
           <Form.Item label="Chi nhánh" name="branchId" rules={[{ required: true }]}>
-            <Select disabled={isBranchMgr} options={branches.map((b) => ({ label: b.name, value: b.id }))} />
+            <Select disabled={isBranchMgr} options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))} />
           </Form.Item>
           <Form.Item label="Mã khung giờ" name="slotCode" rules={[{ required: true }]}>
             <Input placeholder="VD: C1830" />

@@ -214,7 +214,7 @@ export const PatientsPage: React.FC = () => {
         <Form form={form} layout="vertical" onFinish={handleSave}>
           {!editing && user?.roleCode === 'ADMIN' && (
             <Form.Item label="Chi nhánh quản lý" name="branchId" rules={[{ required: true }]}>
-              <Select options={branches.map((b) => ({ label: b.name, value: b.id }))} />
+              <Select options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))} />
             </Form.Item>
           )}
           <Form.Item label="Họ và tên" name="fullName" rules={[{ required: true }]}>

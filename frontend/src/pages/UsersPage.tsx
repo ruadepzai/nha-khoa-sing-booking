@@ -265,7 +265,7 @@ export const UsersPage: React.FC = () => {
             <Select
               allowClear
               disabled={user?.roleCode === 'BRANCH_MANAGER'}
-              options={branches.map((b) => ({ label: b.name, value: b.id }))}
+              options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))}
             />
           </Form.Item>
           <Form.Item label="Mật khẩu khởi tạo (mặc định: Sing@2026)" name="password">

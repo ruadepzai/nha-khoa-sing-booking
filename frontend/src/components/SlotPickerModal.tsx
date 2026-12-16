@@ -148,7 +148,7 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
                 setBranchId(v);
                 setDoctorId(undefined);
               }}
-              options={branches.map((b) => ({ label: b.name, value: b.id }))}
+              options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))}
             />
           </Col>
           <Col xs={12} sm={7}>

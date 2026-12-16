@@ -103,7 +103,7 @@ export const DashboardPage: React.FC = () => {
               style={{ width: 250 }}
               value={branchId}
               onChange={(v) => setBranchId(v)}
-              options={branches.map((b) => ({ label: b.name, value: b.id }))}
+              options={branches.map((b) => ({ label: b.name.replace(/^Nha khoa Sing\s*[—–-]\s*/i, ''), value: b.id }))}
             />
           )}
           <Button icon={<ReloadOutlined />} onClick={() => loadData(branchId)} loading={loading}>
