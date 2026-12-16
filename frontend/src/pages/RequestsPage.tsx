@@ -296,7 +296,7 @@ export const RequestsPage: React.FC = () => {
           </Form.Item>
           <Space style={{ width: '100%' }}>
             <Form.Item
- label="Ngày tái khám dự kiến (từ ngày mai trở đi)"
+ label="Ngày tái khám dự kiến"
               name="expectedDate"
               rules={[{ required: true }]}
             >
